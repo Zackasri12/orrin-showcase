@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Orrin 38 watch</title>
+<meta name="claude:search" content="An animated product showcase site for a concept wristwatch, the Orrin 38. A real-time 3D watch tells the viewer's local time, comes apart into layers, turns over to show its running movement and glows in the dark as the page scrolls. Visitors drag to turn it, slow the movement down and recolour the whole page in persimmon, lagoon or plum. Also: scroll-driven 3D landing page, exploded view, product launch site.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Orrin 38: a 38 mm automatic watch you can take apart by scrolling.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23ff5c2e'/%3E%3Cpath d='M16 6v10l6 5' fill='none' stroke='%231f0a04' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#inside">Skip to content</a>
+
+<header>
+  <a class="brand" href="#top">Orrin</a>
+  <nav aria-label="Main">
+    <a href="#inside">Inside</a>
+    <a href="#movement">Movement</a>
+    <a href="#night">Night</a>
+    <a href="#specs">Specs</a>
+  </nav>
+  <a class="btn" href="#colours">Choose yours</a>
+</header>
+
+<!-- The 3D watch lives in one fixed layer. js/main.js moves it as the sections scroll past. -->
+<div id="stage" aria-hidden="true">
+  <img id="poster" src="assets/poster.webp" alt="">
+  <canvas id="view"></canvas>
+  <div id="labels"></div>
+</div>
+
+<main>
+  <section id="top">
+    <h1>Orrin 38</h1>
+    <div class="grab"></div>
+    <div class="copy">
+      <h2>An automatic watch you can take apart by scrolling</h2>
+      <p>It is set to your local time. Drag to turn it.</p>
+      <div class="swatches"></div>
+    </div>
+  </section>
+
+  <section id="inside">
+    <div class="copy">
+      <h2>Six layers, one screwdriver</h2>
+      <p>Domed sapphire on top, a display back underneath, and nothing glued in between. Every part comes out from the back, so a watchmaker can service it for as long as you own it.</p>
+    </div>
+  </section>
+
+  <section id="movement">
+    <div class="copy">
+      <h2>Eight beats every second</h2>
+      <p>The balance wheel swings four times a second and lets the gears forward one small step at a time. That is 691,200 ticks a day. Slow it down to watch it happen.</p>
+      <label for="speed">Speed <output id="speedOut" for="speed">real time</output></label>
+      <input id="speed" type="range" min="0" max="100" value="0">
+      <div class="ends"><span>Real time</span><span>40 times slower</span></div>
+    </div>
+  </section>
+
+  <section id="night">
+    <div class="copy">
+      <h2>Lights out, still legible</h2>
+      <p>The hands and hour markers are filled with luminous pigment. Daylight charges it, and it fades slowly through the night.</p>
+    </div>
+  </section>
+
+  <section id="specs">
+    <div class="wrap">
+      <h2>Small enough for a cuff, tough enough for a swim</h2>
+      <ul class="big">
+        <li><b>38<i>mm</i></b><span>across the case</span></li>
+        <li><b>42<i>h</i></b><span>on a full wind</span></li>
+        <li><b>100<i>m</i></b><span>water resistance</span></li>
+      </ul>
+      <dl>
+        <div><dt>Thickness</dt><dd>11.2 mm, crystal included</dd></div>
+        <div><dt>Lug width</dt><dd>20 mm, fits any standard strap</dd></div>
+        <div><dt>Case</dt><dd>316L stainless steel, polished</dd></div>
+        <div><dt>Crystal</dt><dd>Domed sapphire, front and back</dd></div>
+        <div><dt>Movement</dt><dd>Automatic, 28,800 beats an hour</dd></div>
+        <div><dt>Strap</dt><dd>Stitched leather with pin buckle</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section id="colours">
+    <div class="grab"></div>
+    <div class="copy">
+      <h2>Pick a colour</h2>
+      <p>Dial, strap and page change together.</p>
+      <div class="swatches"></div>
+      <a class="btn" href="#top">See it from the start</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <b>Orrin</b>
+  <p>A concept watch made to demonstrate this site. The name and specifications are samples, and nothing is for sale.</p>
+  <nav aria-label="Footer"><a href="#inside">Inside</a><a href="#movement">Movement</a><a href="#night">Night</a><a href="#specs">Specs</a><a href="#colours">Colours</a></nav>
+</footer>
+
+<script src="vendor/three.min.js"></script>
+<script src="js/watch.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
